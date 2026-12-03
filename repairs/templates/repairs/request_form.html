@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Новая заявка{% endblock %}
+{% block content %}
+<h1>Новая заявка на ремонт</h1>
+{% if submitted %}
+    <p class="success">Заявка отправлена. Спасибо!</p>
+{% else %}
+<form action="" method="post" novalidate>
+    <table>{{ form.as_table }}</table>
+    <input type="submit" value="Отправить">
+    {% csrf_token %}
+</form>
+{% endif %}
+{% endblock %}

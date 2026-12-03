@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Прайс-лист{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" style="margin-bottom: 20px;">
+  <span style="font-size: 14px;">
+    <a href="/" style="color: #337ab7; text-decoration: none;">Главная</a> 
+    <span style="color: #999; padding: 0 8px;">›</span>
+    <span style="color: #777;">Прайс-лист</span>
+  </span>
+</nav>
+
+<h1>💰 Прайс-лист на ремонт</h1>
+<p style="color: #666; margin-bottom: 20px;">Актуальные цены на все виды работ. Если не нашли свою модель — свяжитесь с нами.</p>
+
+<!-- Форма поиска и фильтрации -->
+<form method="get" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 200px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Поиск</label>
+            <input type="text" name="q" value="{{ search_query }}" placeholder="Например, iPhone или экран" 
+                   style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+        <div style="flex: 1; min-width: 200px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Категория</label>
+            <select name="category" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="">Все категории</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}" {% if cat.id|stringformat:"s" == current_category %}selected{% endif %}>{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div style="display: flex; align-items: flex-end;">
+            <button type="submit" style="padding: 8px 20px; background: #337ab7; color: white; border: none; border-radius: 4px; cursor: pointer;">Найти</button>
+        </div>
+    </div>
+</form>
+
+<!-- Таблица цен -->
+{% if prices %}
+<table style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr class="quotehdr">
+            <th>Устройство</th>
+            <th>Услуга</th>
+            <th>Цена</th>
+            <th>Срок</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in prices %}
+        <tr class="quoterow {% cycle '' 'altrow' %}">
+            <td><strong>{{ p.device_model.name }}</strong><br><small style="color: #888;">{{ p.device_model.category.name }}</small></td>
+            <td>{{ p.service_name }}</td>
+            <td style="color: #27ae60; font-weight: bold;">{{ p.price }} ₽</td>
+            <td>{{ p.duration }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div style="text-align: center; padding: 40px; background: #f9f9f9; border-radius: 8px;">
+    <p style="font-size: 18px;">По вашему запросу ничего не найдено 😔</p>
+    <p><a href="/repairs/prices/">Сбросить фильтры</a></p>
+</div>
+{% endif %}
+
+{% endblock %}

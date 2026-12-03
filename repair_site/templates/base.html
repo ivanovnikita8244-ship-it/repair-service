@@ -1,0 +1,76 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Сервис ремонта{% endblock %}</title>
+    
+    <!-- Основной CSS (с версией для сброса кэша) -->
+    <link href="{% static 'repairs/main.css' %}?v=2" rel="stylesheet" type="text/css">
+</head>
+<body>
+<div id="wrapper">
+    
+    <!-- ШАПКА САЙТА -->
+    <header id="header">
+        <div id="logo">
+            <a href="/">🛠️ Сервис ремонта</a>
+        </div>
+        <div style="float:right; padding-top: 5px;">
+            {% if user.is_authenticated %}
+                <span style="margin-right: 10px;">
+                    Привет, <strong>{{ user.username }}</strong>.
+                    {% if user.is_superuser %}
+                        <span style="color: gold; font-size: 12px; font-weight: bold;">(Админ)</span>
+                    {% endif %}
+                </span>
+                <a href="{% url 'logout' %}?next=/login/" style="color: #f1c40f; font-weight: bold;">Выйти</a>
+            {% else %}
+                <a href="{% url 'login' %}" style="margin-right: 10px;">Вход для клиента</a> | 
+                <a href="/admin/">Вход для админа</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- БОКОВОЕ МЕНЮ -->
+    <aside id="leftsidebar">
+        <nav id="nav">
+            <ul>
+                {% block sidenav %}
+                <li><a href="/">🏠 Главная</a></li>
+                <li><a href="{% url 'profile' %}">👤 Личный кабинет</a></li>
+		<li><a href="{% url 'price-list' %}">💰 Прайс-лист</a></li>
+                <li><a href="/repairs/">➕ Новая заявка</a></li>
+                <li><a href="/repairs/list/">📋 Мои заявки</a></li>
+		<li><a href="{% url 'review-list' %}">⭐ Отзывы</a></li>
+                <li><a href="/repairs/instructions/">📖 Инструкция</a></li>
+                {% endblock sidenav %}
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <section id="main">
+        
+        <!-- БЛОК ДЛЯ СООБЩЕНИЙ -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock content %}
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer id="footer">
+        © 2024 Сервис ремонта. Все права защищены.
+    </footer>
+</div>
+</body>
+</html>

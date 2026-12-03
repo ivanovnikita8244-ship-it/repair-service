@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Отзывы клиентов{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" style="margin-bottom: 20px;">
+  <span style="font-size: 14px;">
+    <a href="/" style="color: #337ab7; text-decoration: none;">Главная</a> 
+    <span style="color: #999; padding: 0 8px;">›</span>
+    <span style="color: #777;">Отзывы клиентов</span>
+  </span>
+</nav>
+
+<h1>⭐ Отзывы наших клиентов</h1>
+<p style="color: #666; margin-bottom: 30px;">Мы гордимся своей работой и благодарны каждому клиенту за обратную связь!</p>
+
+{% if reviews %}
+    <div class="reviews-container">
+        {% for review in reviews %}
+        <div class="review-card">
+            <div class="review-header">
+                <div class="review-author">
+                    <div class="author-avatar">
+                        {% if review.author.profile.avatar %}
+                            <img src="{{ review.author.profile.avatar.url }}" alt="Аватар">
+                        {% else %}
+                            {{ review.author.username|first|upper }}
+                        {% endif %}
+                    </div>
+                    <div>
+                        <strong>{{ review.author.username }}</strong><br>
+                        <small style="color: #888;">{{ review.created_at|date:"d.m.Y" }}</small>
+                    </div>
+                </div>
+                <div class="review-rating">
+                    {% for i in "12345"|make_list %}
+                        {% if forloop.counter <= review.rating %}
+                            <span style="color: #f1c40f; font-size: 20px;">★</span>
+                        {% else %}
+                            <span style="color: #ddd; font-size: 20px;">★</span>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="review-body">
+                {{ review.text|linebreaks }}
+            </div>
+            <div class="review-footer">
+                <small style="color: #999;">Заявка №{{ review.request.id }} — {{ review.request.title }}</small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div style="text-align: center; padding: 50px; background: #f8f9fa; border-radius: 8px;">
+        <h3>Пока нет отзывов 😔</h3>
+        <p>Станьте первым, кто оценит нашу работу!</p>
+        <a href="/repairs/" style="display: inline-block; margin-top: 15px; padding: 10px 20px; background: #337ab7; color: white; text-decoration: none; border-radius: 4px;">Создать заявку</a>
+    </div>
+{% endif %}
+
+<!-- Кнопка возврата на главную -->
+<p style="margin-top: 30px;"><a href="/">← На главную</a></p>
+{% endblock %}

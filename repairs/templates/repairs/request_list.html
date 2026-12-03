@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Мои заявки{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb" style="margin-bottom: 20px;">
+  <span style="font-size: 14px;">
+    <a href="/" style="color: #337ab7; text-decoration: none;">Главная</a> 
+    <span style="color: #999; padding: 0 8px;">›</span>
+    <span style="color: #777;">Мои заявки</span>
+  </span>
+</nav>
+<h1>Мои заявки</h1>
+{% if requests %}
+<table style="border-collapse:collapse">
+    <tr class="quotehdr">
+        <th>ID</th><th>Название</th><th>Категория</th>
+        <th>Клиент</th><th>Статус</th><th>Приоритет</th><th>Дата</th>
+    </tr>
+    {% for r in requests %}
+    <tr class="quoterow {% cycle '' 'altrow' %}">
+        <td><a href="{% url 'repair-detail' r.pk %}">{{ r.id }}</a></td>
+        <td>{{ r.title }}</td>
+        <td>{{ r.category.name }}</td>
+        <td>{{ r.client.full_name }}</td>
+        <td>{{ r.get_status_display }}</td>
+        <td>{{ r.get_priority_display }}</td>
+        <td>{{ r.submitted|date:"d.m.Y" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+    <p>У вас пока нет заявок. <a href="/repairs/">Создать</a>.</p>
+{% endif %}
+{% endblock %}

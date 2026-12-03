@@ -1,0 +1,14 @@
+body { font-family: Arial, sans-serif; margin: 0; }
+#wrapper { max-width: 1000px; margin: 0 auto; }
+#header { background: #4c4c4c; color: #fff; padding: 10px; overflow: hidden; }
+#header a { color: #fff; margin-right: 15px; }
+#nav ul { list-style: none; padding-left: 0; }
+#nav li { padding: 6px 0; border-bottom: 1px solid #ccc; }
+#main { padding: 20px; }
+.quotehdr th { background: #4c4c4c; color: white; padding: 8px 5px; text-align: center; }
+.quoterow td { padding: 5px 10px; }
+.altrow { background-color: #e0e0e0; }
+.required label:after { content: " *"; color: red; }
+.success { color: green; font-weight: bold; }
+.quote td:first-child { background: #4c4c4c; color: #fff; padding: 5px 10px; text-align: right; }
+.quote td { padding: 5px 10px; }

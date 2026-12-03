@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 40px;">
+    <h1 style="font-size: 36px; margin-bottom: 10px;">🛠️ Сервис ремонта техники</h1>
+    <p style="font-size: 18px; color: #666;">Быстро, качественно и с гарантией!</p>
+</div>
+
+<!-- Блок статистики -->
+<div class="stats-container">
+    <div class="stat-card">
+        <div class="stat-number text-blue">{{ total_completed }}</div>
+        <div class="stat-label">✅ Устройств отремонтировано</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number text-orange">{{ avg_rating }} ⭐</div>
+        <div class="stat-label">⭐ Средняя оценка</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number text-green">{{ total_clients }}</div>
+        <div class="stat-label">👥 Клиентов в системе</div>
+    </div>
+</div>
+<div style="text-align: center; margin-top: 20px;">
+    <a href="{% url 'review-list' %}" style="display: inline-block; padding: 10px 20px; background: #f1c40f; color: #333; text-decoration: none; border-radius: 4px; font-weight: bold;">
+        ⭐ Читать все отзывы
+    </a>
+</div>
+
+{% if not user.is_authenticated %}
+    <div style="text-align: center; margin-top: 40px;">
+        <p style="font-size: 18px; margin-bottom: 15px;">Выберите способ входа:</p>
+        <a href="{% url 'login' %}" style="display: inline-block; padding: 12px 24px; background-color: #337ab7; color: white; text-decoration: none; border-radius: 4px; font-size: 16px; margin-right: 10px;">Вход для клиента</a>
+        <a href="/admin/" style="display: inline-block; padding: 12px 24px; background-color: #4c4c4c; color: white; text-decoration: none; border-radius: 4px; font-size: 16px;">Вход для администратора</a>
+        <p style="margin-top: 15px;">Нет аккаунта? <a href="{% url 'register' %}" style="color: #337ab7;">Зарегистрируйтесь здесь</a>.</p>
+    </div>
+{% else %}
+    <div style="text-align: center; margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+        <p style="font-size: 18px;">Вы вошли как <strong>{{ user.username }}</strong>.</p>
+        <a href="/repairs/" style="display: inline-block; padding: 10px 20px; background-color: #337ab7; color: white; text-decoration: none; border-radius: 4px;">➕ Создать новую заявку</a>
+    </div>
+{% endif %}
+{% endblock %}
